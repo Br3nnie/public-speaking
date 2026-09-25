@@ -1,0 +1,121 @@
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Keynotes by Brendan Ellis on data, AI and the leadership required to make either matter.">
+    <title>Brendan Ellis | Data Leadership, But Different</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23163A5F'/%3E%3Cpath d='M16 13h18c10 0 16 7 16 18S44 51 34 51H16V13Zm10 9v20h7c5 0 8-4 8-10s-3-10-8-10h-7Z' fill='white'/%3E%3C/svg%3E">
+    <style>
+      :root { --ink:#07111e; --navy:#163a5f; --blue:#1f4e79; --ice:#eaf3fb; --mist:#b9c8d5; --line:rgba(255,255,255,.16); --lime:#c7ff4e; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; background:var(--ink); color:#fff; font-family:Sora,Arial,sans-serif; line-height:1.5; }
+      a { color:inherit; text-decoration:none; }
+      .shell { width:min(1200px,calc(100% - 48px)); margin:auto; }
+      .eyebrow { font:500 .74rem/1.3 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.12em; color:var(--lime); }
+      nav { height:86px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+      .brand { font-weight:700; letter-spacing:-.05em; font-size:1.15rem; }
+      .nav-links { display:flex; gap:26px; align-items:center; font-size:.79rem; }
+      .nav-links a:not(.button) { color:var(--mist); }
+      .button { display:inline-flex; justify-content:center; align-items:center; min-height:46px; padding:0 18px; border:1px solid var(--lime); color:var(--ink); background:var(--lime); font-size:.76rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; transition:.2s ease; }
+      .button:hover { transform:translateY(-2px); background:#dcff91; }
+      .button.dark { background:transparent; color:var(--lime); }
+      .hero { min-height:760px; display:flex; flex-direction:column; justify-content:space-between; padding:78px 0 42px; position:relative; overflow:hidden; }
+      .hero:before { content:""; position:absolute; width:590px; height:590px; border:1px solid rgba(199,255,78,.35); border-radius:50%; right:-130px; top:16px; box-shadow:0 0 0 55px rgba(31,78,121,.14),0 0 0 110px rgba(31,78,121,.08); }
+      .hero-copy { position:relative; max-width:850px; z-index:2; }
+      .hero-image { position:absolute; z-index:1; width:min(42vw,520px); aspect-ratio:1; right:-62px; top:52px; margin:0; overflow:hidden; border:1px solid rgba(199,255,78,.52); border-radius:50%; box-shadow:0 0 0 18px rgba(7,17,30,.28); }
+      .hero-image:after { content:""; position:absolute; inset:0; background:linear-gradient(120deg,rgba(7,17,30,.23),rgba(7,17,30,.02) 58%,rgba(7,17,30,.18)); }
+      .hero-image img { width:100%; height:100%; object-fit:cover; object-position:47% center; filter:saturate(.78) contrast(1.05); }
+      h1 { font-size:clamp(3.9rem,9.7vw,8.9rem); letter-spacing:-.09em; line-height:.88; margin:22px 0 34px; max-width:1050px; }
+      h1 em { color:var(--lime); font-style:normal; }
+      .lede { font-size:clamp(1.1rem,1.8vw,1.45rem); color:#d5e1eb; max-width:670px; margin:0 0 33px; letter-spacing:-.02em; }
+      .hero-foot { position:relative; border-top:1px solid var(--line); padding-top:20px; display:flex; gap:22px; flex-wrap:wrap; color:var(--mist); font:400 .73rem/1.4 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+      .manifesto { background:var(--ice); color:var(--ink); padding:135px 0; }
+      .section-grid { display:grid; grid-template-columns:1fr 2.1fr; gap:65px; }
+      h2 { margin:0; font-size:clamp(2.5rem,5vw,5.1rem); letter-spacing:-.075em; line-height:.96; }
+      .manifesto-copy { font-size:clamp(1.38rem,2.1vw,1.9rem); line-height:1.36; max-width:720px; letter-spacing:-.035em; }
+      .manifesto-copy p:first-child { margin-top:0; }
+      .manifesto-copy strong { color:var(--blue); }
+      .rule { width:100%; border:0; border-top:1px solid rgba(7,17,30,.18); margin:54px 0 0; }
+      .topics { padding:135px 0 110px; }
+      .section-intro { color:var(--mist); max-width:540px; font-size:1.05rem; margin:25px 0 65px; }
+      .talk { display:grid; grid-template-columns:90px 1.25fr 1fr; gap:26px; padding:30px 0; border-top:1px solid var(--line); }
+      .talk:last-child { border-bottom:1px solid var(--line); }
+      .talk-number { font:400 .75rem 'DM Mono',monospace; color:var(--lime); }
+      h3 { margin:0; font-size:clamp(1.6rem,2.6vw,2.65rem); line-height:1.05; letter-spacing:-.065em; }
+      .talk p { margin:0; color:var(--mist); font-size:.95rem; }
+      .proof { background:var(--navy); padding:125px 0; }
+      .proof-header { display:flex; justify-content:space-between; gap:35px; align-items:end; margin-bottom:60px; }
+      .proof-header p { max-width:410px; color:#d5e1eb; }
+      .cred-grid { display:grid; grid-template-columns:repeat(4,1fr); border-left:1px solid var(--line); }
+      .cred { min-height:210px; padding:23px; border-right:1px solid var(--line); border-top:1px solid var(--line); }
+      .cred:nth-child(n+5) { border-bottom:1px solid var(--line); }
+      .cred span { color:var(--lime); font:400 .69rem 'DM Mono',monospace; letter-spacing:.1em; }
+      .cred h4 { margin:44px 0 0; font-size:1.25rem; line-height:1.12; letter-spacing:-.045em; }
+      .bio { padding:130px 0; background:#fff; color:var(--ink); }
+      .bio-grid { display:grid; grid-template-columns:1fr 1.12fr; gap:70px; align-items:center; }
+      .bio-image { min-height:610px; margin:0; overflow:hidden; background:var(--navy); }
+      .bio-image img { width:100%; height:100%; min-height:610px; display:block; object-fit:cover; object-position:63% center; }
+      .bio-copy { max-width:560px; }
+      .bio-copy h2 { margin:15px 0 30px; }
+      .bio-copy p { font-size:1.11rem; color:#304557; }
+      .bio-copy p + p { margin-top:20px; }
+      .speaker-strip { margin-top:50px; display:grid; grid-template-columns:1.55fr 1fr; min-height:340px; background:var(--ink); color:#fff; }
+      .speaker-strip img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; }
+      .speaker-strip div { padding:42px; display:flex; flex-direction:column; justify-content:end; }
+      .speaker-strip p { margin:8px 0 0; color:var(--mist); max-width:330px; }
+      .history { padding:130px 0; }
+      .history-list { margin-top:50px; }
+      .event { display:grid; grid-template-columns:150px 1fr 1.5fr; gap:24px; padding:20px 0; border-top:1px solid var(--line); }
+      .event:last-child { border-bottom:1px solid var(--line); }
+      .event time, .event p { color:var(--mist); font-size:.85rem; margin:0; }
+      .event time { font-family:'DM Mono',monospace; }
+      .event h4 { margin:0; letter-spacing:-.035em; font-size:1rem; }
+      .cta { padding:130px 0; background:var(--lime); color:var(--ink); }
+      .cta h2 { max-width:930px; }
+      .cta-line { margin-top:42px; display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+      .cta-line p { max-width:440px; margin:0; }
+      .contact-links { display:flex; gap:11px; flex-wrap:wrap; }
+      .contact-link { font:500 .73rem/1.2 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.045em; border-bottom:1px solid rgba(7,17,30,.45); padding:5px 0; }
+      .cta .button { background:var(--ink); color:white; border-color:var(--ink); }
+      footer { padding:27px 0; color:var(--mist); display:flex; justify-content:space-between; gap:20px; font:400 .7rem 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+      @media (max-width:760px) { .shell { width:min(100% - 34px,1200px); } nav { height:72px; } .nav-links a:not(.button) { display:none; } .hero { min-height:690px; padding-top:66px; } .hero:before { opacity:.55; right:-310px; top:150px; } .hero-image { width:76vw; right:-42vw; top:238px; opacity:.42; } .section-grid, .talk, .event, .bio-grid, .speaker-strip { grid-template-columns:1fr; gap:18px; } .manifesto,.topics,.proof,.bio,.history,.cta { padding:86px 0; } .bio-image,.bio-image img { min-height:430px; } .speaker-strip div { padding:31px; } .cred-grid { grid-template-columns:repeat(2,1fr); } .cred:nth-child(n+5) { border-bottom:0; } .cred:nth-last-child(-n+2) { border-bottom:1px solid var(--line); } .proof-header { display:block; } .proof-header p { margin-top:22px; } footer { display:block; } footer span { display:block; margin-bottom:10px; } }
+    </style>
+  </head>
+  <body>
+    <header class="shell"><nav><a href="#top" class="brand">BRENDAN ELLIS</a><div class="nav-links"><a href="#keynotes">Keynotes</a><a href="#bio">Bio</a><a href="#speaking">Speaking</a><a href="https://cal.com/brennie/30min" target="_blank" rel="noreferrer" class="button">Book Brendan</a></div></nav></header>
+    <main id="top">
+      <section class="shell hero">
+        <figure class="hero-image"><img src="assets/brendan-on-stage.jpeg" alt="Brendan Ellis speaking at IDC Future of Work"></figure>
+        <div class="hero-copy"><p class="eyebrow">Keynotes · Data · AI · Leadership</p><h1>DATA LEADERSHIP,<br><em>BUT DIFFERENT.</em></h1><p class="lede">Keynotes about data, AI and the human decisions that determine whether either changes anything.</p><a class="button" href="https://cal.com/brennie/30min" target="_blank" rel="noreferrer">Book Brendan</a></div>
+        <div class="hero-foot"><span>Former Head of Data &amp; BI</span><span>EY / Deloitte alumnus</span><span>Fractional CDO</span><span>Executive leadership coach</span></div>
+      </section>
+      <section class="manifesto"><div class="shell section-grid"><p class="eyebrow" style="color:var(--blue)">The argument</p><div class="manifesto-copy"><p>Most organisations do not have a data problem.</p><p>The data exists. The technology exists. The dashboard exists. And increasingly, the AI exists.</p><p><strong>What is usually missing is the leadership required to do something differently with it.</strong></p><hr class="rule"></div></div></section>
+      <section class="shell topics" id="keynotes"><p class="eyebrow">Keynotes</p><h2>The conversation<br>your audience needs.</h2><p class="section-intro">For leaders who are tired of hype, and ready to ask better questions about what is really getting in the way.</p>
+        <div class="talk"><span class="talk-number">01</span><h3>Data Leadership,<br>But Different.</h3><p>Why organisations keep trying to solve human problems with technology. A practical challenge to the behaviours, ownership and habits that block data-led change.</p></div>
+        <div class="talk"><span class="talk-number">02</span><h3>The AI Leadership<br>Gap.</h3><p>Everyone has access to AI. Very few organisations have the judgement, accountability and culture to make good decisions with it.</p></div>
+        <div class="talk"><span class="talk-number">03</span><h3>The Wrong Problem,<br>Brilliantly Solved.</h3><p>How organisations mistake activity for progress, then spend serious money becoming better at solving the wrong thing.</p></div>
+      </section>
+      <section class="proof"><div class="shell"><div class="proof-header"><div><p class="eyebrow">Why Brendan</p><h2>Inside the problem.<br>Not commenting from<br>the sidelines.</h2></div><p>Brendan brings the perspective of a data and technology leader, executive coach and former Big Four accountant. He has held the roles. He knows the pressure to make the transformation work.</p></div><div class="cred-grid"><div class="cred"><span>01 / PRACTITIONER</span><h4>Former Head of Data &amp; BI at Pantheon Ventures and Shawbrook Bank</h4></div><div class="cred"><span>02 / RANGE</span><h4>20+ years across private markets, banking, media and professional services</h4></div><div class="cred"><span>03 / NOW</span><h4>Fractional CDO &amp; AI Strategist at Corbelle</h4></div><div class="cred"><span>04 / LEADERSHIP</span><h4>Executive coach, with an MSc in Leadership in progress</h4></div></div></div></section>
+      <section class="bio" id="bio"><div class="shell"><div class="bio-grid"><figure class="bio-image"><img src="assets/brendan-cxo-room.jpeg" alt="Brendan Ellis leading a CXO discussion with a microphone"></figure><div class="bio-copy"><p class="eyebrow" style="color:var(--blue)">The speaker</p><h2>Experience that changes the conversation.</h2><p>Brendan Ellis is a data and AI leader, Fractional CDO and former Head of Data &amp; BI. He has spent more than 20 years inside the decisions organisations find hardest: where to invest, what to change, who owns the outcome and why good technology so often fails to alter behaviour.</p><p>His keynotes bring practical experience from private markets, banking, media and professional services, with a simple premise: data and AI are rarely technology problems. They are leadership problems wearing a technical costume.</p></div></div><div class="speaker-strip"><img src="assets/brendan-cxo-panel.jpeg" alt="Brendan Ellis speaking on a CXO conference panel"><div><p class="eyebrow">In the room</p><h3>Practical. Provocative. Built from the work.</h3><p>No recycled predictions about the future. Just a more useful way to lead through it.</p></div></div></div></section>
+      <section class="shell history" id="speaking"><p class="eyebrow">Selected speaking</p><h2>On the stage.</h2><div class="history-list">
+        <article class="event"><time>JUN 2026</time><h4>CXO UK Data Summit</h4><p>Keynote fireside chat, <em>Leading Under Pressure</em>, with the former COO of NATO Tech.</p></article>
+        <article class="event"><time>MAR 2026</time><h4>CXO European Data Summit</h4><p>Panel moderator, <em>Navigating Career Progression at Executive Level</em>, and podcast host for in-depth delegate discussions.</p></article>
+        <article class="event"><time>SEP 2025</time><h4>CXO Data Summit</h4><p>Interviewer for promotional video interviews with delegates.</p></article>
+        <article class="event"><time>MAY 2025</time><h4>North America SuperReturn</h4><p><em>The Evolution of Data Governance.</em> Why leadership must change with the introduction of AI.</p></article>
+        <article class="event"><time>FEB 2025</time><h4>CDAO UK</h4><p><em>Leadership &amp; The Future.</em> The emerging role of leaders in the data industry.</p></article>
+        <article class="event"><time>JUL 2023</time><h4>Aztec Art of the Alternative</h4><p><em>Data Leadership.</em> What makes great data leadership.</p></article>
+        <article class="event"><time>JUN 2023</time><h4>CDO Financial Services Europe Summit</h4><p><em>The Future of Leadership.</em> How leaders must evolve in the data industry.</p></article>
+        <article class="event"><time>APR 2023</time><h4>IDC Data Summit</h4><p><em>Planning for the (Data) Future.</em> The impact of technology and data from a leadership perspective.</p></article>
+        <article class="event"><time>MAR 2023</time><h4>IDC Future of Work</h4><p><em>The Future of (Data) Leadership.</em> What leadership of the future will look like.</p></article>
+        <article class="event"><time>JUN 2020</time><h4>Microsoft Ignite</h4><p><em>The Single Customer View.</em> Lessons from creating the first ever single customer view.</p></article>
+        <article class="event"><time>JUN 2019</time><h4>Data Talks</h4><p><em>Guardians of the (Data) Galaxy.</em> The role leaders play in protecting a company’s data.</p></article>
+      </div></section>
+      <section class="cta" id="contact"><div class="shell"><p class="eyebrow" style="color:var(--blue)">Your audience is ready for a better conversation</p><h2>Want a keynote that changes the question?</h2><div class="cta-line"><a class="button" href="https://cal.com/brennie/30min" target="_blank" rel="noreferrer">Book a conversation</a><p>Tell Brendan about your audience, the room and the question they need to leave thinking about. He will shape the keynote around what matters.</p></div><div class="contact-links"><a class="contact-link" href="mailto:brendan@corbelle.ai?subject=Keynote%20enquiry">brendan@corbelle.ai</a><a class="contact-link" href="https://www.linkedin.com/in/brendanmellis" target="_blank" rel="noreferrer">LinkedIn</a><a class="contact-link" href="https://www.dropbox.com/scl/fi/rjv3meukfu3uhxuztnac3" target="_blank" rel="noreferrer">Speaker bio</a></div></div></section>
+    </main>
+    <footer class="shell"><span>© Brendan Ellis</span><span>Data leadership, but different.</span></footer>
+  
+
+</body></html>
