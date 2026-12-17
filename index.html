@@ -228,6 +228,24 @@
 }
 </script>
 <!-- ai-seo:end -->
+<!-- analytics:start -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // One "Click" event for every link that leaves the page: tiles, LinkedIn, booking, email.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var url; try { url = new URL(a.href, location.href); } catch (x) { return; }
+    var isMail = url.protocol === 'mailto:';
+    if (!isMail && (url.hostname === location.hostname || !/^https?:$/.test(url.protocol))) return;
+    var n = a.querySelector('.name');
+    var label = (a.getAttribute('data-track') || (n ? n.textContent : a.textContent) || '')
+      .replace(/\s+/g, ' ').trim().slice(0, 80) || url.hostname;
+    window.va('event', { name: 'Click', data: { link: label, to: isMail ? 'email' : url.hostname } });
+  }, true);
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- analytics:end -->
 </head>
   <body>
     <header class="shell"><nav><a href="#top" class="brand">BRENDAN ELLIS</a><div class="nav-links"><a href="#keynotes">Keynotes</a><a href="#bio">Bio</a><a href="#speaking">Speaking</a><a href="https://cal.com/brennie/30min" target="_blank" rel="noreferrer" class="button">Book Brendan</a></div></nav></header>
